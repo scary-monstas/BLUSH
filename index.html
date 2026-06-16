@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Blushh Unisex Salon | Premium Beauty & Hair Studio</title>
+    <meta name="description" content="Blushh Unisex Salon in Sector 16, Rohini, Delhi. Rated 4.9 stars. Offering premium hair treatments, keratin, smoothening, skin care, and bridal makeup.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lenis Smooth Scroll CSS -->
+    <style>
+        html.lenis, html.lenis body {
+            height: auto;
+            width: 100vw;
+            overflow-x: hidden;
+        }
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+    </style>
+
+    <style>
+        :root {
+            --bg-light: #F7F7F7;
+            --text-dark: #0A0A0A;
+            --brand-dark: #1A1512; 
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            cursor: none; /* Hide default cursor for custom one */
+        }
+
+        h1, h2, h3, h4, h5, .font-display {
+            font-family: 'Archivo Black', sans-serif;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+        }
+
+        /* Fluid Typography - Adjusted for better mobile scaling */
+        .text-fluid-hero { font-size: clamp(4.5rem, 14vw, 14rem); line-height: 0.85; }
+        .text-fluid-h2 { font-size: clamp(2.5rem, 7vw, 7rem); line-height: 0.9; }
+        
+        /* Custom Bracket Tags */
+        .tag-bracket {
+            display: inline-flex;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(0.6rem, 1.5vw, 0.85rem);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            vertical-align: middle;
+            margin: 0 0.5rem;
+            position: relative;
+            top: -0.4em;
+            white-space: nowrap;
+        }
+        .tag-bracket::before { content: '{ '; margin-right: 4px; font-weight: 300; font-size: 1.2em;}
+        .tag-bracket::after { content: ' }'; margin-left: 4px; font-weight: 300; font-size: 1.2em;}
+
+        /* Service Cards Hover */
+        .service-card {
+            transition: box-shadow 0.4s ease, transform 0.4s ease;
+            background: #FFFFFF;
+        }
+        .service-card:hover {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        /* Hide Scrollbar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Media Wrapper for Images */
+        .media-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            background: #e5e5e5;
+        }
+        
+        .media-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 12px;
+            height: 12px;
+            background-color: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+        }
+        .custom-cursor.hovered {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        ::selection { background: #000; color: #fff; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor hidden md:block" id="custom-cursor"></div>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <h1 class="font-display text-4xl tracking-tighter">BLUSHH</h1>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 flex justify-between items-center px-6 md:px-12 py-6 mix-blend-difference text-white transition-all duration-300" id="navbar">
+        <a href="#" class="font-display text-2xl md:text-3xl tracking-tighter hover-target">BLUSHH</a>
+        <div class="hidden md:flex gap-10 text-xs font-semibold tracking-widest uppercase">
+            <a href="#about" class="hover-target">About Us</a>
+            <a href="#services" class="hover-target">Services</a>
+            <a href="#reviews" class="hover-target">Reviews</a>
+            <a href="#contact" class="hover-target">Contacts</a>
+        </div>
+        <a href="tel:9990153381" class="hover-target border border-white/40 backdrop-blur-md px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-white hover:text-black transition duration-300">
+            Book Appointment
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-[100svh] w-full flex flex-col justify-end p-6 md:p-12 overflow-hidden bg-black">
+        <div class="absolute inset-0 z-0 opacity-70 overflow-hidden">
+            <!-- REPLACE IMAGE URL HERE -->
+            <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=2669&auto=format&fit=crop" alt="Blushh Salon Interior" class="w-full h-full object-cover object-center hero-img scale-110" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 w-full flex flex-col md:items-center text-left md:text-center text-white pb-4 md:pb-12">
+            <div class="overflow-hidden mb-6 w-full">
+                <p class="text-sm md:text-base font-light tracking-wide text-gray-200 hero-text-sub translate-y-full">
+                    Your glow begins here. Welcome to Blushh.<br>
+                    <a href="tel:9990153381" class="underline underline-offset-8 font-semibold hover-target mt-2 inline-block">Book an Appointment</a>
+                </p>
+            </div>
+            
+            <!-- FIXED RESPONSIVE HERO TEXT -->
+            <h1 class="text-fluid-hero font-display w-full flex flex-col md:flex-row md:justify-between items-start md:items-end tracking-tighter leading-[0.9]">
+                <!-- BEAUTY aligns left on mobile, left on desktop -->
+                <span class="overflow-hidden inline-block"><span class="inline-block hero-text-main translate-y-[110%] pb-2 md:pb-0">BEAUTY</span></span>
+                <!-- SALON aligns right on mobile, right on desktop -->
+                <span class="overflow-hidden inline-block self-end md:ml-auto"><span class="inline-block hero-text-main translate-y-[110%] pb-2 md:pb-0">SALON</span></span>
+            </h1>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 md:py-40 px-6 md:px-12 max-w-[1400px] mx-auto flex flex-col items-center text-center">
+        <h2 class="text-fluid-h2 text-center w-full max-w-7xl">
+            <span class="overflow-hidden inline-block"><span class="inline-block gs-reveal-up pb-2">WE <span class="tag-bracket text-gray-500">ABOUT US</span> HELP CREATE</span></span><br>
+            <span class="overflow-hidden inline-block"><span class="inline-block gs-reveal-up pb-2">MOMENTS OF BEAUTY</span></span><br>
+            <span class="overflow-hidden inline-block"><span class="inline-block gs-reveal-up pb-2">FOR YOU <span class="tag-bracket text-gray-500">ABOUT US</span> AND</span></span><br>
+            <span class="overflow-hidden inline-block"><span class="inline-block gs-reveal-up pb-2">YOUR GLOW <span class="tag-bracket text-gray-500">ROHINI SEC 16</span></span></span>
+        </h2>
+        <p class="mt-12 text-lg md:text-2xl text-gray-600 max-w-3xl font-light leading-relaxed gs-fade-in opacity-0">
+            Blushh is a premium unisex beauty studio, offering expert care for hair, skin, and body. We provide personalized consultations to select treatments that precisely address each client's individual needs.
+        </p>
+        <a href="#services" class="mt-10 font-bold uppercase tracking-widest text-sm border-b-2 border-black pb-1 hover-target gs-fade-in opacity-0">Explore Services</a>
+    </section>
+
+    <!-- Services Category Scroll -->
+    <section id="services" class="pt-20 px-6 md:px-12 bg-white">
+        <div class="overflow-hidden mb-12">
+            <h2 class="text-fluid-h2 gs-reveal-up inline-block pb-2">OUR <span class="tag-bracket text-gray-500">SERVICES</span> SERVICES</h2>
+        </div>
+        
+        <div class="flex gap-4 overflow-x-auto no-scrollbar pb-10 gs-stagger-fade">
+            <div class="min-w-[280px] md:min-w-[320px] p-8 border border-gray-200 flex justify-between items-end hover:bg-gray-50 cursor-pointer transition hover-target">
+                <div>
+                    <h3 class="font-display text-2xl mb-2">ALL</h3>
+                    <p class="text-sm text-gray-500 font-medium">54 services</p>
+                </div>
+                <div class="w-4 h-4 bg-black rounded-full"></div>
+            </div>
+            <div class="min-w-[280px] md:min-w-[320px] p-8 bg-black text-white flex justify-between items-end cursor-pointer shadow-xl hover-target">
+                <div>
+                    <h3 class="font-display text-2xl mb-2">HAIR TREATMENTS</h3>
+                    <p class="text-sm text-gray-400 font-medium">Special Offers</p>
+                </div>
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2L15 9H22L16 14L18 21L12 17L6 21L8 14L2 9H9L12 2Z"/></svg>
+            </div>
+            <div class="min-w-[280px] md:min-w-[320px] p-8 border border-gray-200 flex justify-between items-end hover:bg-gray-50 cursor-pointer transition hover-target">
+                <div>
+                    <h3 class="font-display text-2xl mb-2">SKIN CARE</h3>
+                    <p class="text-sm text-gray-500 font-medium">24 services</p>
+                </div>
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid List -->
+    <section class="pb-32 px-6 md:px-12 bg-white flex flex-col lg:flex-row gap-12 lg:gap-24 relative">
+        
+        <!-- Sticky Sidebar -->
+        <div class="lg:w-1/3 lg:sticky lg:top-32 h-fit">
+            <div class="overflow-hidden mb-8"><h2 class="text-5xl md:text-7xl font-display leading-none gs-reveal-up inline-block pb-2">PREMIUM<br>HAIR</h2></div>
+            <p class="text-gray-600 mb-6 leading-relaxed text-lg gs-fade-in opacity-0">
+                Transform your look with our top-tier hair treatments. From Keratin to Balayage, our experts in Rohini deliver flawless results.
+            </p>
+            
+            <div class="mt-12 bg-[#F9F5F0] border border-[#E8DCCB] p-8 gs-slide-up opacity-0">
+                <p class="text-xs font-bold tracking-widest text-[#B88645] uppercase mb-4">Limited Time Offer</p>
+                <h3 class="font-display text-3xl mb-4 leading-tight">PICK ANY 2 SERVICES AT ₹3500/-</h3>
+                <p class="text-gray-700 text-sm leading-relaxed mb-6">
+                    & get a complimentary <span class="font-bold">Hair Spa</span>, <span class="font-bold">Nail Extension</span>, or <span class="font-bold">Advanced Haircut</span>.
+                </p>
+                <a href="tel:9990153381" class="inline-block bg-black text-white px-8 py-4 text-sm font-bold uppercase tracking-wider hover:bg-gray-800 transition hover-target">Claim Offer</a>
+            </div>
+        </div>
+
+        <!-- Grid of Services & Images -->
+        <div class="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Image 1 -->
+            <div class="md:col-span-2 media-wrapper h-[600px] md:h-[700px] gs-card-stagger opacity-0 translate-y-10 parallax-container">
+                <!-- REPLACE IMAGE URL HERE -->
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHoDcFxfCtNmldSE87R5aOfrASqhnwuLl827sorRLceefYknUV3G7gIrdiZpgSG_Zidaw2nmpPLLZSVAsKpxEI0yhnBSYxMmbF5owWqLLmSmXwmbqOZhoks1MbiTNhGkB_mHz8=s680-w680-h510" alt="Hair Treatment" class="parallax-item w-full h-full object-cover">
+            </div>
+
+            <div class="border border-gray-200 p-8 service-card flex flex-col justify-between gs-card-stagger opacity-0 translate-y-10 hover-target">
+                <div>
+                    <h3 class="font-display text-2xl mb-3">KERATIN</h3>
+                    <p class="font-display text-xl mb-4">₹2000/-</p>
+                    <p class="text-gray-500 text-sm mb-8">Frizz-free, smooth, and manageable hair. Restores natural shine and strength.</p>
+                </div>
+                <a href="tel:9990153381" class="text-xs font-bold uppercase tracking-widest border-b border-black w-fit pb-1">Book Now</a>
+            </div>
+
+            <div class="border border-gray-200 p-8 service-card flex flex-col justify-between gs-card-stagger opacity-0 translate-y-10 hover-target">
+                <div>
+                    <h3 class="font-display text-2xl mb-3">SMOOTHENING</h3>
+                    <p class="font-display text-xl mb-4">₹2000/-</p>
+                    <p class="text-gray-500 text-sm mb-8">Silky, straight hair that lasts. Perfect for daily effortless styling.</p>
+                </div>
+                <a href="tel:9990153381" class="text-xs font-bold uppercase tracking-widest border-b border-black w-fit pb-1">Book Now</a>
+            </div>
+
+            <!-- Image 2 -->
+            <div class="media-wrapper h-[500px] gs-card-stagger opacity-0 translate-y-10 parallax-container">
+                <!-- REPLACE IMAGE URL HERE -->
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAE6REDfxmgjh4JEfZw-es75-Uwo8s8uqkMcHobpdaptOLCvq7qtW65naerTgL8jKvfjL0gXpaZ9hdtVcJrmDTrTpV3kAQdtRHzdxwlhgIspZMLh-_YZXbT_vVms4aPkZOOZzRSP=s680-w680-h510" alt="Balayage Color" class="parallax-item w-full h-full object-cover">
+            </div>
+
+            <div class="border border-gray-200 p-8 service-card flex flex-col justify-between gs-card-stagger opacity-0 translate-y-10 hover-target">
+                <div>
+                    <h3 class="font-display text-2xl mb-3">BALAYAGE</h3>
+                    <p class="font-display text-xl mb-4">₹2000/-</p>
+                    <p class="text-gray-500 text-sm mb-8">Hand-painted highlights for a natural, sun-kissed dimensional look.</p>
+                </div>
+                <a href="tel:9990153381" class="text-xs font-bold uppercase tracking-widest border-b border-black w-fit pb-1">Book Now</a>
+            </div>
+
+            <div class="border border-gray-200 p-8 service-card flex flex-col justify-between gs-card-stagger opacity-0 translate-y-10 hover-target">
+                <div>
+                    <h3 class="font-display text-2xl mb-3">BOTOX TREATMENT</h3>
+                    <p class="font-display text-xl mb-4">₹2000/-</p>
+                    <p class="text-gray-500 text-sm mb-8">Deep conditioning treatment that repairs damaged hair fibers and adds volume.</p>
+                </div>
+                <a href="tel:9990153381" class="text-xs font-bold uppercase tracking-widest border-b border-black w-fit pb-1">Book Now</a>
+            </div>
+
+            <!-- Image 3 -->
+            <div class="media-wrapper h-[500px] gs-card-stagger opacity-0 translate-y-10 parallax-container">
+                <!-- REPLACE IMAGE URL HERE -->
+                <img src="https://lh3.googleusercontent.com/gps-cs/ACgwaOvpp42v3pW-L8E-9RiouI9OFoOsQVHsuUizGyZe3miS4aOluVnHkNlcZtu7tYyRyUUsdailJHLiBxPRySkmW36qeB8xH7SgGYsttcbOxDK62hZcRKxUvthHTkDeemU_Xm4Ex8DFaocilBDx=s2000" alt="Hair Styling" class="parallax-item w-full h-full object-cover">
+            </div>
+
+            <!-- More Services -->
+            <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                <div class="border border-gray-200 p-6 service-card gs-card-stagger opacity-0 translate-y-10 hover-target">
+                    <h3 class="font-display text-xl mb-2">REBONDING</h3>
+                    <p class="font-bold text-lg mb-4">₹2000/-</p>
+                </div>
+                <div class="border border-gray-200 p-6 service-card gs-card-stagger opacity-0 translate-y-10 hover-target">
+                    <h3 class="font-display text-xl mb-2">GLOBAL COLOR</h3>
+                    <p class="font-bold text-lg mb-4">₹2000/-</p>
+                </div>
+                <div class="border border-gray-200 p-6 service-card gs-card-stagger opacity-0 translate-y-10 hover-target">
+                    <h3 class="font-display text-xl mb-2">HIGHLIGHTS</h3>
+                    <p class="font-bold text-lg mb-4">₹2000/-</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Story / Dark Section -->
+    <section class="py-32 px-6 md:px-12 bg-[var(--brand-dark)] text-white relative overflow-hidden">
+        <div class="max-w-[1400px] mx-auto flex flex-col md:flex-row gap-16 items-center">
+            
+            <!-- Image 4 (Arch Image Parallax) -->
+            <div class="w-full md:w-1/2 relative h-[600px] md:h-[800px] rounded-t-[100px] overflow-hidden border border-white/10 media-wrapper bg-black arch-container">
+                <!-- REPLACE IMAGE URL HERE -->
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFqNbIyMv6BIqyr81ZKZ6gTcysQYf4-ZPulT6qei00ot5B77HK9Al_NMMs2SE1gI6SPuLYY98Wr136zJaL60TLS2WoV4cgcEXgDNuHCq98LhSBwKYDbqZvfcJTIn8JBOXhwkX_PXA=s680-w680-h510" alt="Blushh Story" class="arch-img scale-110 w-full h-full object-cover">
+            </div>
+
+            <div class="w-full md:w-1/2">
+                <div class="overflow-hidden mb-8"><h2 class="text-5xl md:text-8xl font-display leading-[0.85] gs-reveal-up inline-block pb-2">THE STORY<br>OF BLUSHH</h2></div>
+                <p class="text-gray-300 font-light text-lg md:text-xl mb-6 leading-relaxed max-w-xl gs-fade-in opacity-0">
+                    Beauty is most powerful when it reflects how you feel inside. Blushh Unisex Salon was created as a gentle space where clients could reconnect with themselves.
+                </p>
+                <p class="text-gray-400 font-light text-base md:text-lg mb-12 leading-relaxed max-w-xl gs-fade-in opacity-0">
+                    Located in Sector 16, Rohini, Delhi, we pride ourselves on delivering premium results with top-tier products and expert stylists.
+                </p>
+
+                <div class="flex gap-16 mb-12 border-t border-white/20 pt-10 gs-slide-up opacity-0">
+                    <div>
+                        <p class="text-xs text-gray-400 uppercase tracking-widest mb-2 font-bold">Google Rating</p>
+                        <p class="font-display text-5xl md:text-6xl">4.92</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-400 uppercase tracking-widest mb-2 font-bold">Reviews</p>
+                        <p class="font-display text-5xl md:text-6xl">246+</p>
+                    </div>
+                </div>
+
+                <a href="#reviews" class="font-bold uppercase tracking-widest text-sm border-b-2 border-white pb-1 hover-target gs-fade-in opacity-0">Read Reviews</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-32 px-6 md:px-12 max-w-[1400px] mx-auto text-center">
+        <h2 class="text-fluid-h2 text-center w-full mx-auto mb-20 leading-[0.9]">
+            <span class="overflow-hidden inline-block"><span class="inline-block gs-reveal-up pb-2">REAL <span class="tag-bracket text-gray-500">4.9 AVERAGE RATING</span> RESULTS</span></span><br>
+            <span class="overflow-hidden inline-block"><span class="inline-block gs-reveal-up pb-2">NO FILTERS NO RETOUCHING</span></span><br>
+            <span class="overflow-hidden inline-block"><span class="inline-block gs-reveal-up pb-2">JUST <span class="tag-bracket text-gray-500">246+ REVIEWS</span> REAL PEOPLE</span></span>
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 text-left">
+            
+            <!-- Image 5 -->
+            <div class="lg:col-span-1 media-wrapper h-[450px] gs-card-stagger opacity-0 translate-y-10 parallax-container">
+                <!-- REPLACE IMAGE URL HERE -->
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAG4WlmEQwZO_m4DMEPxoB1BBcfwclfu0AveeWh5hDhCFYU_Qmsz1FmzT160X_wssTtUcPEZbqu0QAXrjKh4yaWuTqIpIp6zbtuFZsK_ucIG1uoYYZRR39eOx4kwb_3ksEWKktx1=s680-w680-h510" alt="Client Glow" class="parallax-item w-full h-full object-cover">
+            </div>
+
+            <!-- Text Reviews -->
+            <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="border border-gray-200 p-10 flex flex-col justify-between bg-white gs-card-stagger opacity-0 translate-y-10">
+                    <div>
+                        <div class="flex gap-1 text-black mb-6">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                        <p class="text-base text-gray-700 leading-relaxed mb-10">
+                            "Got my Keratin treatment done here and the results are absolutely stunning. The staff is highly professional and the ₹3500 combo offer is a steal!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-gray-100 pt-6">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full overflow-hidden">
+                            <img src="https://ui-avatars.com/api/?name=Anjali+M&background=000&color=fff" alt="Avatar">
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">Anjali M.</p>
+                            <p class="text-xs text-gray-500">Keratin & Haircut</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border border-gray-200 p-10 flex flex-col justify-between bg-white gs-card-stagger opacity-0 translate-y-10">
+                    <div>
+                        <div class="flex gap-1 text-black mb-6">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                        <p class="text-base text-gray-700 leading-relaxed mb-10">
+                            "Best unisex salon in Rohini! The vibe is very premium and relaxing. I got balayage done and my hair has never looked better. Highly recommend booking in advance."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-gray-100 pt-6">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full overflow-hidden">
+                            <img src="https://ui-avatars.com/api/?name=Rohan+S&background=000&color=fff" alt="Avatar">
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">Rohan S.</p>
+                            <p class="text-xs text-gray-500">Balayage Color</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-white border-t border-gray-200">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12 py-24 md:py-32 flex flex-col lg:flex-row gap-16">
+            
+            <div class="lg:w-1/2">
+                <h2 class="text-fluid-h2 leading-[0.85] mb-12">
+                    <span class="overflow-hidden inline-block"><span class="inline-block gs-reveal-up pb-2">WE'D <span class="tag-bracket text-gray-500">GET IN TOUCH</span></span></span><br>
+                    <span class="overflow-hidden inline-block"><span class="inline-block gs-reveal-up pb-2">LOVE TO</span></span><br>
+                    <span class="overflow-hidden inline-block"><span class="inline-block gs-reveal-up pb-2">HEAR</span></span><br>
+                    <span class="overflow-hidden inline-block"><span class="inline-block gs-reveal-up pb-2">FROM YOU</span></span>
+                </h2>
+                <div class="space-y-8 mt-16 flex flex-col md:flex-row md:space-y-0 md:gap-16 gs-fade-in opacity-0">
+                    <div>
+                        <p class="text-xs text-gray-400 uppercase tracking-widest font-bold mb-3">Address</p>
+                        <p class="text-lg leading-relaxed">B-2/3, Pocket 2, Sector 16,<br>Rohini, Delhi, 110085</p>
+                    </div>
+                    <div class="space-y-8">
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase tracking-widest font-bold mb-3">Phone</p>
+                            <a href="tel:9990153381" class="text-2xl font-display hover:underline hover-target">99901 53381</a>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase tracking-widest font-bold mb-3">Social</p>
+                            <a href="https://www.instagram.com/blushhunisexsalon_rohini/" target="_blank" class="text-lg hover:underline flex items-center gap-2 hover-target">
+                                Instagram 
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:w-1/2 flex items-center lg:justify-end gs-slide-up opacity-0">
+                <form class="w-full max-w-lg space-y-10" onsubmit="event.preventDefault(); alert('Message sent successfully! We will contact you soon.');">
+                    <div class="border-b border-gray-300 pb-3 relative group">
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 transition group-focus-within:text-black">Full name*</label>
+                        <input type="text" placeholder="Enter name" class="w-full bg-transparent text-xl md:text-2xl focus:outline-none placeholder:text-gray-200 hover-target" required>
+                    </div>
+                    <div class="border-b border-gray-300 pb-3 relative group">
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 transition group-focus-within:text-black">Phone Number*</label>
+                        <input type="tel" placeholder="Enter phone" class="w-full bg-transparent text-xl md:text-2xl focus:outline-none placeholder:text-gray-200 hover-target" required>
+                    </div>
+                    <div class="border-b border-gray-300 pb-3 relative group">
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 transition group-focus-within:text-black">Service Required</label>
+                        <textarea placeholder="E.g., Keratin Combo Offer" rows="1" class="w-full bg-transparent text-xl md:text-2xl focus:outline-none placeholder:text-gray-200 resize-none hover-target"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-black text-white font-bold uppercase tracking-widest py-6 text-sm hover:bg-gray-800 transition transform hover:-translate-y-1 hover-target">
+                        Book Appointment
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="border-t border-gray-200 py-8 px-6 md:px-12 flex flex-col md:flex-row justify-between items-center text-xs font-bold text-gray-400 uppercase tracking-widest bg-gray-50">
+            <p>&copy; 2024 Blushh Unisex Salon. All Rights Reserved.</p>
+            <div class="flex gap-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-black transition hover-target">Privacy Policy</a>
+                <a href="#" class="hover:text-black transition hover-target">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP & Lenis for 10/10 Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // --- 1. LENIS SMOOTH SCROLL ---
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                direction: 'vertical',
+                gestureDirection: 'vertical',
+                smooth: true,
+                mouseMultiplier: 1,
+                smoothTouch: false,
+                touchMultiplier: 2,
+                infinite: false,
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            lenis.on('scroll', ScrollTrigger.update);
+            gsap.ticker.add((time)=>{
+              lenis.raf(time * 1000);
+            });
+            gsap.ticker.lagSmoothing(0, 0);
+
+            // --- 2. CUSTOM CURSOR ---
+            const cursor = document.getElementById('custom-cursor');
+            const hoverTargets = document.querySelectorAll('.hover-target, a, button, input, textarea');
+
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+
+            hoverTargets.forEach(target => {
+                target.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
+                target.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+            });
+
+            // --- 3. PRELOADER & HERO ANIMATION ---
+            const tl = gsap.timeline();
+            
+            // Wait slightly for images to load
+            window.addEventListener('load', () => {
+                tl.to("#preloader", {
+                    yPercent: -100,
+                    duration: 1,
+                    ease: "power4.inOut"
+                })
+                .fromTo(".hero-img", 
+                    { scale: 1.2 }, 
+                    { scale: 1, duration: 2, ease: "power3.out" }, "-=0.5"
+                )
+                .to(".hero-text-main", {
+                    y: "0%",
+                    duration: 1.2,
+                    stagger: 0.1,
+                    ease: "power4.out"
+                }, "-=1.5")
+                .to(".hero-text-sub", {
+                    y: "0%",
+                    duration: 1,
+                    ease: "power4.out"
+                }, "-=1.2");
+                
+                // Refresh scrolltrigger after load
+                ScrollTrigger.refresh();
+            });
+
+            // --- 4. SCROLL ANIMATIONS ---
+
+            // Text Reveals (Masked Slide Up)
+            gsap.utils.toArray('.gs-reveal-up').forEach(elem => {
+                gsap.fromTo(elem, 
+                    { y: "110%" },
+                    {
+                        y: "0%",
+                        duration: 1.2,
+                        ease: "power4.out",
+                        scrollTrigger: {
+                            trigger: elem,
+                            start: "top 90%",
+                        }
+                    }
+                );
+            });
+
+            // Simple Fade Ins
+            gsap.utils.toArray('.gs-fade-in').forEach(elem => {
+                gsap.to(elem, {
+                    opacity: 1,
+                    duration: 1.5,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: elem,
+                        start: "top 85%",
+                    }
+                });
+            });
+
+            // Slide Up & Fade
+            gsap.utils.toArray('.gs-slide-up').forEach(elem => {
+                gsap.to(elem, {
+                    y: 0,
+                    opacity: 1,
+                    duration: 1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: elem,
+                        start: "top 85%",
+                    }
+                });
+            });
+
+            // Stagger Cards (Services & Reviews)
+            const cardSections = document.querySelectorAll('.grid');
+            cardSections.forEach(section => {
+                const cards = section.querySelectorAll('.gs-card-stagger');
+                if(cards.length > 0) {
+                    gsap.to(cards, {
+                        y: 0,
+                        opacity: 1,
+                        duration: 1,
+                        stagger: 0.15,
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: section,
+                            start: "top 80%",
+                        }
+                    });
+                }
+            });
+
+            // Categories Stagger
+            gsap.to('.gs-stagger-fade > div', {
+                opacity: 1,
+                x: 0,
+                duration: 0.8,
+                stagger: 0.1,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: '.gs-stagger-fade',
+                    start: "top 85%",
+                }
+            });
+
+            // --- 5. PARALLAX EFFECTS ---
+            gsap.utils.toArray('.parallax-container').forEach(container => {
+                const item = container.querySelector('.parallax-item');
+                if(item) {
+                    gsap.to(item, {
+                        y: 40, // Move down slightly as you scroll down
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: container,
+                            start: "top bottom",
+                            end: "bottom top",
+                            scrub: true
+                        }
+                    });
+                }
+            });
+
+            // Arch Image Parallax (The Story Section)
+            gsap.to('.arch-img', {
+                y: 50,
+                scale: 1,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: '.arch-container',
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true
+                }
+            });
+
+            // Navbar Blur on Scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-black/90', 'backdrop-blur-md');
+                    navbar.classList.remove('mix-blend-difference');
+                } else {
+                    navbar.classList.remove('bg-black/90', 'backdrop-blur-md');
+                    navbar.classList.add('mix-blend-difference');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
